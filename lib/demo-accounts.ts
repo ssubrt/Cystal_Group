@@ -1,0 +1,36 @@
+export const manager = {
+  id: "ananya-rao",
+  name: "Ananya Rao",
+  department: "Operations",
+  title: "Operations Manager",
+  role: "MANAGER",
+} as const;
+
+export const employees = [
+  ["Aarav Mehta", "Warehouse", "Warehouse Associate"],
+  ["Aditya Nair", "Transport", "Dispatch Coordinator"],
+  ["Aisha Khan", "Quality & Safety", "Quality Analyst"],
+  ["Akshay Patil", "Warehouse", "Inventory Associate"],
+  ["Anjali Sharma", "Customer Operations", "Client Coordinator"],
+  ["Dev Kapoor", "Transport", "Route Planner"],
+  ["Isha Desai", "Quality & Safety", "Compliance Associate"],
+  ["Kabir Shah", "Warehouse", "Shift Supervisor"],
+  ["Kavya Iyer", "Customer Operations", "Client Coordinator"],
+  ["Meera Joshi", "Quality & Safety", "Quality Analyst"],
+  ["Neha Gupta", "Transport", "Dispatch Coordinator"],
+  ["Nikhil Bhat", "Warehouse", "Inventory Associate"],
+  ["Priya Menon", "Customer Operations", "Account Associate"],
+  ["Rahul Verma", "Warehouse", "Warehouse Associate"],
+  ["Riya Singh", "Quality & Safety", "Safety Coordinator"],
+  ["Rohan Das", "Transport", "Route Planner"],
+  ["Sameer Kulkarni", "Warehouse", "Shift Supervisor"],
+  ["Sara Thomas", "Customer Operations", "Account Associate"],
+  ["Vikram Sethi", "Transport", "Fleet Associate"],
+  ["Zoya Ali", "Quality & Safety", "Compliance Associate"],
+].map(([name, department, title]) => ({
+  id: name.toLowerCase().replaceAll(" ", "-"),
+  name,
+  department,
+  title,
+  role: "EMPLOYEE" as const,
+}));
