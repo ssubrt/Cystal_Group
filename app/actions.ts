@@ -26,13 +26,16 @@ export async function signIn(_previous: string, form: FormData) {
   }
 
   let destination: string;
+  let stage = "account lookup";
   try {
     const account = await findUser(String(id));
     if (!account) return "This demo account is unavailable. Run the database seed first.";
+    stage = "session creation";
     await startSession(account.id);
     destination = dashboardFor(account.role);
   } catch (error) {
-    console.error("Demo sign-in failed", error instanceof Error ? error.name : "unknown");
+    const code = error instanceof Error && "code" in error && typeof error.code === "string" ? error.code : undefined;
+    console.error("Demo sign-in failed", { stage, name: error instanceof Error ? error.name : "unknown", code });
     return "The workspace is temporarily unavailable. Try again in a moment.";
   }
   redirect(destination);

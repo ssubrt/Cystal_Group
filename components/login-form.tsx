@@ -1,13 +1,15 @@
 "use client";
 
-import { ArrowRight, BriefcaseBusiness, ChevronDown, UserRound } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, ChevronDown, Eye, EyeOff, KeyRound, UserRound } from "lucide-react";
 import { useActionState, useState } from "react";
 import { signIn } from "@/app/actions";
 import { employees, manager } from "@/lib/demo-accounts";
 
-export function LoginForm({ protectedDemo }: { protectedDemo: boolean }) {
+export function LoginForm({ protectedDemo, publicAccessCode }: { protectedDemo: boolean; publicAccessCode?: string }) {
   const [role, setRole] = useState<"manager" | "employee">("manager");
+  const [codeVisible, setCodeVisible] = useState(false);
   const [error, action, pending] = useActionState(signIn, "");
+  const VisibilityIcon = codeVisible ? EyeOff : Eye;
 
   return (
     <form action={action} className="login-form">
@@ -40,14 +42,37 @@ export function LoginForm({ protectedDemo }: { protectedDemo: boolean }) {
         </div>
       </div>
       {protectedDemo && (
-        <div><label className="field-label" htmlFor="code">Access code</label>
-          <input className="field" id="code" name="code" type="password" placeholder="Enter testing " required autoComplete="current-password" />
+        <div>
+          <label className="field-label" htmlFor="code">Access code</label>
+          <div className="login-code-field">
+            <input
+              className="field" id="code" name="code" type={codeVisible ? "text" : "password"} required
+              autoComplete="current-password" autoCapitalize="none" spellCheck={false}
+              placeholder={publicAccessCode ? `Enter ${publicAccessCode}` : "Enter access code"}
+              aria-describedby={publicAccessCode ? "demo-code-hint" : undefined}
+            />
+            <button
+              className="login-code-toggle" type="button" aria-controls="code"
+              aria-label={codeVisible ? "Hide code" : "Show code"}
+              onClick={() => setCodeVisible((visible) => !visible)}
+            >
+              <VisibilityIcon size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       )}
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button className="button button-primary login-submit" type="submit" disabled={pending}>
-        {pending ? "Signing in…" : "Continue to workspace"}<ArrowRight size={18} aria-hidden="true" />
-      </button>
+      <div className="login-actions">
+        <button className="button button-primary login-submit" type="submit" disabled={pending}>
+          {pending ? "Signing in…" : "Continue to workspace"}<ArrowRight size={18} aria-hidden="true" />
+        </button>
+        {publicAccessCode && (
+          <p className="login-code-hint" id="demo-code-hint">
+            <KeyRound size={15} aria-hidden="true" />
+            <span>Access code: <code>{publicAccessCode}</code></span>
+          </p>
+        )}
+      </div>
     </form>
   );
 }

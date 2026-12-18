@@ -46,6 +46,6 @@ With more time, I would test the coach against real manager-written examples wit
 
 ## Deployment
 
-Apply the migration and seed to the evaluation database before deploying. Push the repository to GitHub and import it into [Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs) with the same environment variables. Use `npm run build` for deployment builds. Open the hosted URL and repeat the manager-to-employee walkthrough before submitting the hosted and GitHub links.
+Apply the migration and seed to the evaluation database before deploying. Push the repository to GitHub and import it into [Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs). In the Vercel Production environment, use the Supabase **Session pooler** URI for `DATABASE_URL`. Its host ends in `.pooler.supabase.com` and it uses port `5432`. Set the remaining server environment variables there and redeploy after any changes. Use `npm run build` for deployment builds. For sign-in failures, filter the Vercel runtime logs for `Demo sign-in failed`. Open the hosted URL and repeat the manager-to-employee walkthrough before submitting the hosted and GitHub links.
 
 Photo by [Adrian Sulyok on Unsplash](https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d).
